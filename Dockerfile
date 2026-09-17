@@ -20,6 +20,10 @@ ARG UID=10001
 RUN adduser --disabled-password --gecos "" --home "/nonexistent" --shell "/sbin/nologin" --no-create-home --uid "${UID}" appuser
 USER appuser
 
+# Generate empty directory for variable data
+ENV WEBAPP_SAVE_DIR='/var/opt/webapp'
+RUN mkdir -m 777 "$WEBAPP_SAVE_DIR"
+
 # Copy the Python app into the container
 COPY main.py "${workdir}/"
 COPY templates/ "${workdir}/templates/"

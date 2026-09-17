@@ -14,5 +14,6 @@ class directories(ABC):
 @final
 class env(ABC):
     """Names of environmental variables"""
+    _APPNAME = 'WEBAPP'
 
-    pass
+    SAVEPATH = ''.join((_APPNAME, '_SAVE_PATH'))
