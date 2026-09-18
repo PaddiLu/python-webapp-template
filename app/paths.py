@@ -12,3 +12,4 @@ STATIC = path.join (ROOT, const.directories.STATIC)
 TEMPLATES = path.join (ROOT, const.directories.TEMPLATES)
 
 SAVE_DIR = environ.get(const.env.SAVEPATH, ROOT)
+DATABASE = path.join(SAVE_DIR,const.sql.FILENAME)
