@@ -213,6 +213,26 @@ class SqliteDatabase():
         """
         return self.exists(table, const.sql.FILTER_ID % id)
 
+    def filter_values(self, table: str, existing: bool, columns: Iterable, values: Iterable):
+        if not values: return ()
+        if '*' in columns: raise sqlite3.OperationalError('Cannot filter "*"')
+
+        filtered_values = list()
+        filterstr = ' OR '.join((f'{col}="%s"' for col in columns))
+        print ('filterstr =', filterstr)
+        query = const.sql.VERIFY_EXISTS % self._selectquery(
+            table = table, filters = (filterstr,), limit = 1,
+        )
+        print(query)
+
+        """with sqlite3.connect(self.path) as conn:
+            cursor = conn.cursor()
+            for value in values:
+                cursor.execute(query % value)
+                if bool(cursor.fetchone()[0]) == existing:
+                    filtered_values.append(value)
+        return filtered_values"""
+
     def delete(self, table: str, *filters: str) -> int:
         """
         Deletes rows from the given database table
